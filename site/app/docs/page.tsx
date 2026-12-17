@@ -85,7 +85,7 @@ export default function DocsPage() {
           </header>
 
           <section className="docs-section" id="start-here">
-            <h2>Clone &amp; Run</h2>
+            <h2 className="text-2xl font-bold">Clone & Run</h2>
             <p>
               The CLI package requires Node.js 20 or newer. Install its dependencies in <code>cli/</code>; you do not
               need <code>npm link</code> to run the commands in this guide.
@@ -96,21 +96,79 @@ cd cli
 npm install`}</CodeBlock>
             <p>
               Candle data only appears when the relevant backend and its dependencies are running. The repository
-              does not include a one-command local stack or checked-in <code>.env.example</code> files; configure
-              Kafka, TimescaleDB, and Redis for your environment before starting the services.
+              does not include a one-command local stack; copy each service&apos;s <code>.env.example</code> to
+              <code>.env</code> and fill in the Kafka, TimescaleDB, and Redis values for your environment before
+              starting the services.
             </p>
-            <ul>
-              <li>Kafka must be reachable at <code>localhost:9092</code> by ingestion. The OHLC producer and WebSocket service use <code>KAFKA_BROKER_DEV</code> in development.</li>
-              <li>TimescaleDB must have the schema from <code>shared/db/schema.sql</code> applied. The REST service and OHLC producer read <code>user</code>, <code>database</code>, and <code>password</code> environment variables.</li>
-              <li>Both the REST service and OHLC producer need Redis configured with <code>REDIS_HOST</code>, <code>REDIS_PORT</code>, and <code>REDIS_PASSWORD</code>.</li>
-              <li>Start the ingestion service and OHLC producer for new candles; start the REST service for HTTP requests and the WebSocket service for live streaming.</li>
-            </ul>
-            <p>
-              Run <code>npm install</code> and then <code>npm start</code> in a separate terminal from each required
-              service folder: <code>ingestion-service/</code>, <code>ohlc-producer/</code>, <code>rest-service/</code>,
-              and <code>ws-service/</code>. The CLI connects directly to REST at <code>localhost:9003</code> and
-              WebSocket at <code>localhost:9000</code>.
-            </p>
+            
+            <h3>Prerequisites</h3>
+<div className="prereq-grid">
+  <div className="prereq-card">
+    <p className="prereq-title">Kafka</p>
+    <p><strong>Must be reachable at <code>localhost:9092</code></strong> by the ingestion service. The OHLC producer and WebSocket service use the <code>KAFKA_BROKER_DEV</code> environment variable in development mode.</p>
+  </div>
+  <div className="prereq-card prereq-success">
+    <p className="prereq-title">TimescaleDB</p>
+    <p><strong>Schema from <code>shared/db/schema.sql</code></strong> must be applied. The REST service and OHLC producer read <code>user</code>, <code>database</code>, and <code>password</code> environment variables to connect.</p>
+  </div>
+  <div className="prereq-card prereq-accent">
+    <p className="prereq-title">Redis</p>
+    <p><strong>Configure <code>REDIS_HOST</code>, <code>REDIS_PORT</code>, and <code>REDIS_PASSWORD</code></strong> for the REST service and OHLC producer.</p>
+  </div>
+</div>
+
+<h3>Services</h3>
+<p className="text-sm text-muted mb-4">Start the following services in separate terminals:</p>
+<ul className="space-y-3">
+  <li className="flex items-start gap-3">
+    <div className="w-8 h-8 rounded bg-primary/10 flex items-center justify-center flex-shrink-0">
+      <svg className="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M2 7l10 5 10-5"/>
+        <path d="M2 12l10 5 10-5"/>
+        <path d="M2 17l10 5 10-5"/>
+      </svg>
+    </div>
+    <div>
+      <p className="font-medium">Ingestion service & OHLC producer</p>
+      <p className="text-xs text-muted">for new candle generation and processing</p>
+    </div>
+  </li>
+  <li className="flex items-start gap-3">
+    <div className="w-8 h-8 rounded bg-success/10 flex items-center justify-center flex-shrink-0">
+      <svg className="w-4 h-4 text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <circle cx="15.5" cy="15.5" r="1.5"/>
+      </svg>
+    </div>
+    <div>
+      <p className="font-medium">REST service</p>
+      <p className="text-xs text-muted">for HTTP API requests</p>
+    </div>
+  </li>
+  <li className="flex items-start gap-3">
+    <div className="w-8 h-8 rounded bg-accent/10 flex items-center justify-center flex-shrink-0">
+      <svg className="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+        <path d="M15 14s1.5-2 4-2 4 2 4 2"/>
+        <line x1="3" y1="9" x2="3.01" y2="9"/>
+        <line x1="21" y1="9" x2="21.01" y2="9"/>
+      </svg>
+    </div>
+    <div>
+      <p className="font-medium">WebSocket service</p>
+      <p className="text-xs text-muted">for live WebSocket streaming</p>
+    </div>
+  </li>
+</ul>
+<p className="mt-4 text-sm text-muted">
+  Run <code>npm install</code> in each service directory, then <code>npm start</code> to launch the services.
+</p>
+<p className="mt-2 text-sm text-muted">
+  The CLI connects directly to the REST service at <code>localhost:9003</code> and the WebSocket service at <code>localhost:9000</code>.
+</p>
           </section>
 
           <section className="docs-section" id="cli">
@@ -119,7 +177,8 @@ npm install`}</CodeBlock>
               See the CLI page for the supported commands, timeframes, service options, and terminal output examples.
             </p>
             <Link className="button button-primary docs-cli-link" href="/cliplayground">
-              Open CLI Playground →
+              <span className="button-shine" aria-hidden="true" />
+              <span className="button-content">Open CLI Playground →</span>
             </Link>
           </section>
 
