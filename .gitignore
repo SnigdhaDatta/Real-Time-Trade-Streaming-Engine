@@ -7,3 +7,13 @@ logs/
 *.cache
 .DS_Store
 .idea/
+.next/
+.vscode/
+Dockerfile
+ws-service/k8s/deployment.yml
+.dockerignore
+cli/k8s/deployment.yml
+kubernetes/ingress.yml
+kubernetes/workloads/kafka-server/service.yml
+rest-service/k8s/deployment.yml
+ohlc-producer/k8s/deployment.yml
