@@ -61,6 +61,28 @@ flowchart LR
 
 ---
 
+## 🔧 Environment Variables
+
+Each backend service reads its configuration from a local `.env` file via `dotenv`. Example files are committed as `.env.example`; copy and edit them before starting a service:
+
+```bash
+cp ingestion-service/.env.example ingestion-service/.env
+cp ohlc-producer/.env.example ohlc-producer/.env
+cp rest-service/.env.example rest-service/.env
+cp ws-service/.env.example ws-service/.env
+```
+
+| Service | Example file | Variables |
+| --- | --- | --- |
+| Ingestion | `ingestion-service/.env.example` | `NODE_ENV`, `KAFKA_BROKER_DEV`, `KAFKA_BROKER_PROD` |
+| OHLC producer | `ohlc-producer/.env.example` | Kafka, TimescaleDB (`user`, `password`, `database`), Redis |
+| REST API | `rest-service/.env.example` | TimescaleDB (`user`, `password`, `database`), Redis |
+| WebSocket | `ws-service/.env.example` | `NODE_ENV`, `KAFKA_BROKER_DEV`, `KAFKA_BROKER_PROD` |
+
+TimescaleDB host/port are fixed to `localhost:5432` in code; Redis uses `REDIS_HOST`, `REDIS_PORT`, and `REDIS_PASSWORD`.
+
+---
+
 ## 📖 Documentation
 
 For the complete system architecture, communication flow, scalability considerations, caching strategy, and design decisions, please refer to **[ARCHITECTURE.md](./ARCHITECTURE.md)**.
